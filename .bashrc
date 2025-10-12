@@ -84,7 +84,9 @@ if [ -x /usr/bin/dircolors ]; then
     alias egrep='egrep --color=auto'
 fi
 
-source ~/git-completion.bash
+if [ -f ~/git-completion.bash ]; then
+    . ~/git-completion.bash
+fi
 
 if [ "$color_prompt" = yes ]; then
     PS1='( ՞ਊ ՞) < ${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]:\W\$(__git_ps1) \$ '
