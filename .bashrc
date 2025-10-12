@@ -139,9 +139,6 @@ fi
 
 # Golang
 export PATH=$PATH:$HOME/go/bin
-export GOROOT=$HOME/go
-export GOPATH=$HOME/_go
-export PATH=$PATH:$GOROOT/bin:$PATH:$GOPATH/bin
 
 ## Dlang
 if [ -d "$HOME/.dub/bin/" ]; then
