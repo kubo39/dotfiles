@@ -29,6 +29,10 @@ setup() {
 		symlink "$dotfiles/.zshrc" "$HOME/.zshrc"
 		symlink "$dotfiles/.zshenv" "$HOME/.zshenv"
 	fi
+
+	if has bash; then
+		symlink "$dotfiles/.bashrc" "$HOME/.bashrc"
+	fi
 }
 
 setup

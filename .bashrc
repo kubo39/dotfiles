@@ -122,26 +122,6 @@ if ! shopt -oq posix; then
   fi
 fi
 
-# Golang
-export PATH=$PATH:$HOME/go/bin
-export GOROOT=$HOME/go
-export GOPATH=$HOME/_go
-export PATH=$PATH:$GOROOT/bin:$PATH:$GOPATH/bin
-
-
-## Dlang
-if [ -d "$HOME/.dub/bin/" ]; then
-    export PATH="$HOME/.dub/bin:$PATH"
-fi
-
-## nim
-export PATH=$PATH:$HOME/Nim/bin
-
-## anyenv
-export PATH="$HOME/.anyenv/bin:$PATH"
-eval "$(anyenv init -)"
-
-
 # ssh-agent
 agent="$HOME/.ssh/agent"
 if [ -S "$SSH_AUTH_SOCK" ]; then
@@ -155,15 +135,37 @@ else
     echo "no ssh-agent"
 fi
 
+# Golang
+export PATH=$PATH:$HOME/go/bin
+export GOROOT=$HOME/go
+export GOPATH=$HOME/_go
+export PATH=$PATH:$GOROOT/bin:$PATH:$GOPATH/bin
 
-## Rust (with rustup)
-export PATH="$HOME/.cargo/bin:$PATH"
-export RUST_SRC_PATH=$(rustc --print sysroot)/lib/rustlib/src/rust/src/
-
+## Dlang
+if [ -d "$HOME/.dub/bin/" ]; then
+    export PATH="$HOME/.dub/bin:$PATH"
+fi
 # colordiff
 if [[ -x `which colordiff` ]]; then
     alias diff="colordiff -u"
 fi
 
-# added by travis gem
-[ -f /home/kubo39/.travis/travis.sh ] && source /home/kubo39/.travis/travis.sh
+## Rust (with rustup)
+export PATH="$HOME/.cargo/bin:$PATH"
+export RUST_SRC_PATH=$(rustc --print sysroot)/lib/rustlib/src/rust/src/
+
+export WASMTIME_HOME="$HOME/.wasmtime"
+export PATH="$WASMTIME_HOME/bin:$PATH"
+
+export PATH="/home/kubo39/.pyenv/bin:$PATH"
+
+export PATH="/home/kubo39/.dub/packages/serve-d/0.7.5/serve-d:$PATH"
+export VOLTA_HOME="$HOME/.volta"
+export PATH="$VOLTA_HOME/bin:$PATH"
+
+export PATH="$PATH:/home/kubo39/.foundry/bin"
+export PATH="$PATH:/home/kubo39/.nimble/bin"
+
+export PATH="$HOME/.elan/bin:$PATH"
+
+eval "$(mise activate bash)"
