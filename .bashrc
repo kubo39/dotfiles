@@ -146,7 +146,7 @@ if [ -d "$HOME/.dub/bin/" ]; then
     export PATH="$HOME/.dub/bin:$PATH"
 fi
 # colordiff
-if [[ -x `which colordiff` ]]; then
+if [[ -x `command -v colordiff` ]]; then
     alias diff="colordiff -u"
 fi
 
@@ -180,4 +180,6 @@ GETH_BIN_PATH="/home/kubo39/dev/go-ethereum/build/bin"
 export PATH="$GETH_BIN_PATH:$PATH"
 
 # mise
-eval "$(mise activate bash)"
+if [[ -x `command -v mise` ]]; then
+    eval "$(mise activate bash)"
+fi
