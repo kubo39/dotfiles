@@ -124,17 +124,18 @@ if ! shopt -oq posix; then
   fi
 fi
 
-# ssh-agent
-agent="$HOME/.ssh/agent"
-if [ -S "$SSH_AUTH_SOCK" ]; then
-    case $SSH_AUTH_SOCK in
-    /tmp/*/agent.[0-9]*)
-        ln -snf "$SSH_AUTH_SOCK" $agent && export SSH_AUTH_SOCK=$agent
-    esac
-elif [ -S $agent ]; then
-    export SSH_AUTH_SOCK=$agent
+# ssh-agentを共有
+SSH_AGENT_ENV="${HOME}/.ssh/agent-env"
+
+if [ -f "${SSH_AGENT_ENV}" ]; then
+    source "${SSH_AGENT_ENV}" > /dev/null
+    if ! ps -p "${SSH_AGENT_PID}" > /dev/null 2>&1; then
+        ssh-agent > "${SSH_AGENT_ENV}"
+        source "${SSH_AGENT_ENV}" > /dev/null
+    fi
 else
-    echo "no ssh-agent"
+    ssh-agent > "${SSH_AGENT_ENV}"
+    source "${SSH_AGENT_ENV}" > /dev/null
 fi
 
 # Golang
