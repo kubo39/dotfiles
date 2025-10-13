@@ -168,4 +168,16 @@ export PATH="$PATH:/home/kubo39/.nimble/bin"
 
 export PATH="$HOME/.elan/bin:$PATH"
 
+# fnm
+FNM_PATH="/home/kubo39/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "`fnm env`"
+fi
+
+# geth abigen
+GETH_BIN_PATH="/home/kubo39/dev/go-ethereum/build/bin"
+export PATH="$GETH_BIN_PATH:$PATH"
+
+# mise
 eval "$(mise activate bash)"
