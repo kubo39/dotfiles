@@ -1,0 +1,5 @@
+[tools]
+node = "26"
+fzf = "latest"
+delta = "latest"
+ripgrep = "latest"

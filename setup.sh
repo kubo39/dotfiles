@@ -29,6 +29,10 @@ setup() {
 	symlink "$dotfiles/.gdbinit" "$HOME/.gdbinit"
 	symlink "$dotfiles/.vimrc" "$HOME/.vimrc"
 
+	mkdir -p "$HOME/.config/mise"
+	symlink "$dotfiles/mise/config.toml" "$HOME/.config/mise/config.toml"
+	echo "tools: install mise (https://mise.jdx.dev), then run 'mise install'" >&2
+
 	if has zsh; then
 		symlink "$dotfiles/.zshrc" "$HOME/.zshrc"
 		symlink "$dotfiles/.zshenv" "$HOME/.zshenv"
