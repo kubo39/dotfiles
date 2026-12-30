@@ -153,8 +153,9 @@ if [[ -x `command -v colordiff` ]]; then
 fi
 
 ## Rust (with rustup)
-export PATH="$HOME/.cargo/bin:$PATH"
-export RUST_SRC_PATH=$(rustc --print sysroot)/lib/rustlib/src/rust/src/
+if [ -f "$HOME/.cargo/env" ]; then
+    . "$HOME/.cargo/env"
+fi
 
 # wasmtime
 if [ -d "$HOME/.wasmtime/bin" ]; then
@@ -184,7 +185,6 @@ fi
 if [[ -x `command -v mise` ]]; then
     eval "$(mise activate bash)"
 fi
-. "$HOME/.cargo/env"
 
 # fnm
 FNM_PATH="/home/kubo39/.local/share/fnm"
