@@ -7,8 +7,6 @@
 [core]
     autocrlf = false
     editor = /usr/bin/vim
-[color]
-    ui = 1
 [merge]
     conflictstyle = "diff3"
 [diff]
