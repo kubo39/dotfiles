@@ -25,3 +25,5 @@
 	defaultBranch = main
 [rebase]
 	autoSquash = true
+[push]
+	autoSetupRemote = true
