@@ -149,10 +149,3 @@ fi
 if [[ -x `command -v mise` ]]; then
     eval "$(mise activate bash)"
 fi
-
-# fnm
-FNM_PATH="/home/kubo39/.local/share/fnm"
-if [ -d "$FNM_PATH" ]; then
-  export PATH="$FNM_PATH:$PATH"
-  eval "`fnm env`"
-fi
