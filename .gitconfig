@@ -1,6 +1,6 @@
 [user]
-    name = "Hiroki Noda"
-    email = "kubo39@gmail.com"
+	name = Hiroki Noda
+	email = kubo39@gmail.com
 [alias]
     co = "checkout"
     ci = "commit -v"
@@ -19,3 +19,11 @@
 	enabled = true
 [hub]
 	protocol = https
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[init]
+	defaultBranch = main
