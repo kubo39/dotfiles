@@ -88,12 +88,13 @@ if [ -f ~/git-completion.bash ]; then
     . ~/git-completion.bash
 fi
 
-if [ "$color_prompt" = yes ]; then
-    PS1='( ՞ਊ ՞) < ${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]:\W\$(__git_ps1) \$ '
-else
 #    PS1="、-=≡( ՞ਊ ՞) < ${debian_chroot:+($debian_chroot)}\u@\h:\w\$(__git_ps1) \$ "
-    PS1="( ՞ਊ ՞) ${debian_chroot:+($debian_chroot)}:\w\$(__git_ps1) \$ "
-fi
+case "$TERM" in
+    xterm-color|*-256color)
+        PS1="( ՞ਊ ՞) ${debian_chroot:+($debian_chroot)}:\[\e[01;34m\]\w\[\e[33m\]\$(__git_ps1)\[\e[00m\] \$ ";;
+    *)
+        PS1="( ՞ਊ ՞) ${debian_chroot:+($debian_chroot)}:\w\$(__git_ps1) \$ ";;
+esac
 
 # some more ls aliases
 alias ll='ls -alF'
