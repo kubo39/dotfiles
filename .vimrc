@@ -1,8 +1,6 @@
 set fileencodings=utf-8,euc-jp,cp932
 set encoding=utf-8
-filetype off
 set title
-syntax on
 set tabstop=2
 set smartindent
 
@@ -10,15 +8,10 @@ set expandtab
 set shiftwidth=2
 set softtabstop=2
 
-if &compatible
-  set nocompatible               " Be iMproved
-endif
-
 filetype plugin indent on
 syntax enable
 
 set laststatus=2
-set t_Co=256
 
 nnoremap k gk
 nnoremap j gj
@@ -47,22 +40,6 @@ inoremap <C-p> <Up>
 " 行番号を表示
 set number
 
-let g:lightline = {}
-
-let g:lightline.active = {
-			\ 'left': [ [ 'mode', 'paste' ],
-			\           [ 'readonly', 'filename', 'modified' ] ],
-			\ 'right': [ [ 'lineinfo' ],
-			\            [ 'percent' ],
-			\            [ 'fileformat', 'fileencoding', 'filetype' ] ] }
-let g:lightline.inactive = {
-			\ 'left': [ [ 'filename' ] ],
-			\ 'right': [ [ 'lineinfo' ],
-			\            [ 'percent' ] ] }
-let g:lightline.tabline = {
-			\ 'left': [ [ 'tabs' ] ],
-			\ 'right': [ [ 'close' ] ] }
-
 " command-line completion
 set wildmenu
 set wildmode=list:longest
@@ -72,10 +49,3 @@ let g:mapleader = ","
 
 " .vimrcの適用
 nnoremap <LEADER>rv :<C-u>source $MYVIMRC<CR>
-
-" deoplete
-let g:deoplete#enable_at_startup = 1
-
-filetype off
-filetype plugin indent on
-syntax on
