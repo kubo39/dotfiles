@@ -139,7 +139,9 @@ else
 fi
 
 # Golang
-export PATH=$PATH:$HOME/go/bin
+if [ -d "$HOME/go/bin" ]; then
+    export PATH="$PATH:$HOME/go/bin"
+fi
 
 ## Dlang
 if [ -d "$HOME/.dub/bin/" ]; then
@@ -154,27 +156,29 @@ fi
 export PATH="$HOME/.cargo/bin:$PATH"
 export RUST_SRC_PATH=$(rustc --print sysroot)/lib/rustlib/src/rust/src/
 
-export WASMTIME_HOME="$HOME/.wasmtime"
-export PATH="$WASMTIME_HOME/bin:$PATH"
+# wasmtime
+if [ -d "$HOME/.wasmtime/bin" ]; then
+    export WASMTIME_HOME="$HOME/.wasmtime"
+    export PATH="$WASMTIME_HOME/bin:$PATH"
+fi
 
-export PATH="/home/kubo39/.pyenv/bin:$PATH"
-
-export VOLTA_HOME="$HOME/.volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
+# pyenv
+if [ -d "$HOME/.pyenv/bin" ]; then
+    export PATH="$HOME/.pyenv/bin:$PATH"
+fi
 
 export PATH="$PATH:/home/kubo39/.foundry/bin"
 export PATH="$PATH:/home/kubo39/.nimble/bin"
 
-export PATH="$HOME/.elan/bin:$PATH"
+# Lean (elan)
+if [ -d "$HOME/.elan/bin" ]; then
+    export PATH="$HOME/.elan/bin:$PATH"
+fi
 
 ## Isabelle
 if [ -d "$HOME/Isabelle2026/bin" ]; then
     export PATH="$HOME/Isabelle2026/bin:$PATH"
 fi
-
-# geth abigen
-GETH_BIN_PATH="/home/kubo39/dev/go-ethereum/build/bin"
-export PATH="$GETH_BIN_PATH:$PATH"
 
 # mise
 if [[ -x `command -v mise` ]]; then
