@@ -33,6 +33,13 @@ setup() {
 	symlink "$dotfiles/mise/config.toml" "$HOME/.config/mise/config.toml"
 	echo "tools: install mise (https://mise.jdx.dev), then run 'mise install'" >&2
 
+	case "$(uname -r)" in
+		*microsoft*)
+			mkdir -p "$HOME/.local/bin"
+			symlink "$dotfiles/bin/perf" "$HOME/.local/bin/perf"
+			;;
+	esac
+
 	symlink "$dotfiles/.profile" "$HOME/.profile"
 	for f in "$HOME/.bash_profile" "$HOME/.bash_login"; do
 		if [ -e "$f" ]; then

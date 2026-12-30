@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "$(ls /usr/lib/linux-tools/*-generic/perf | sort -V | tail -1)" "$@"
