@@ -23,7 +23,7 @@ noremap <C-b> <Left>
 noremap <C-d> <Del>
 noremap <C-e> <End>
 noremap <C-f> <Right>
-noremap <C-k> <C-\>e getcmdpos() == 1 ? '' : getcmdline()[:getcmdpos()-2]<CR>
+cnoremap <C-k> <C-\>e getcmdpos() == 1 ? '' : getcmdline()[:getcmdpos()-2]<CR>
 noremap <C-n> <Down>
 noremap <C-p> <Up>
 
@@ -32,7 +32,7 @@ inoremap <C-b> <Left>
 inoremap <c-d> <Del>
 inoremap <C-e> <End>
 inoremap <C-f> <Right>
-inoremap <C-k> <Esc>Da
+inoremap <expr> <C-k> col('.') < col('$') ? '<C-o>D' : ''
 inoremap <C-n> <Down>
 inoremap <C-p> <Up>
 
