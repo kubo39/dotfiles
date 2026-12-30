@@ -2,17 +2,17 @@
 	name = Hiroki Noda
 	email = kubo39@gmail.com
 [alias]
-    co = "checkout"
-    ci = "commit -v"
+	co = "checkout"
+	ci = "commit -v"
 [core]
-    autocrlf = false
-    editor = /usr/bin/vim
+	autocrlf = false
+	editor = /usr/bin/vim
 [merge]
-    conflictstyle = "zdiff3"
+	conflictstyle = "zdiff3"
 [diff]
-    algorithm = "histogram"
+	algorithm = "histogram"
 [pull]
-    ff = "only"
+	ff = "only"
 [rerere]
 	enabled = true
 [credential "https://github.com"]
