@@ -18,7 +18,6 @@ fi
 path_prepend "$HOME/go/bin"
 path_prepend "$HOME/.foundry/bin"
 path_prepend "$HOME/.nimble/bin"
-path_prepend "$HOME/.dub/bin"
 path_prepend "$HOME/.pyenv/bin"
 path_prepend "$HOME/.elan/bin"
 path_prepend "$HOME/Isabelle2026/bin"
