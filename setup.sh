@@ -11,6 +11,10 @@ setup() {
 	}
 
 	symlink() {
+		if [ -e "$2" ] && [ ! -L "$2" ]; then
+			echo "skip: $2 already exists. Check: diff $2 $1" >&2
+			return 0
+		fi
 		[ -e "$2" ] || ln -s "$1" "$2"
 	}
 
@@ -29,6 +33,13 @@ setup() {
 		symlink "$dotfiles/.zshrc" "$HOME/.zshrc"
 		symlink "$dotfiles/.zshenv" "$HOME/.zshenv"
 	fi
+
+	symlink "$dotfiles/.profile" "$HOME/.profile"
+	for f in "$HOME/.bash_profile" "$HOME/.bash_login"; do
+		if [ -e "$f" ]; then
+			echo "warning: bash reads $f instead of ~/.profile" >&2
+		fi
+	done
 
 	if has bash; then
 		symlink "$dotfiles/.bashrc" "$HOME/.bashrc"

@@ -139,47 +139,9 @@ else
     source "${SSH_AGENT_ENV}" > /dev/null
 fi
 
-# Golang
-if [ -d "$HOME/go/bin" ]; then
-    export PATH="$PATH:$HOME/go/bin"
-fi
-
-## Dlang
-if [ -d "$HOME/.dub/bin/" ]; then
-    export PATH="$HOME/.dub/bin:$PATH"
-fi
 # colordiff
 if [[ -x `command -v colordiff` ]]; then
     alias diff="colordiff -u"
-fi
-
-## Rust (with rustup)
-if [ -f "$HOME/.cargo/env" ]; then
-    . "$HOME/.cargo/env"
-fi
-
-# wasmtime
-if [ -d "$HOME/.wasmtime/bin" ]; then
-    export WASMTIME_HOME="$HOME/.wasmtime"
-    export PATH="$WASMTIME_HOME/bin:$PATH"
-fi
-
-# pyenv
-if [ -d "$HOME/.pyenv/bin" ]; then
-    export PATH="$HOME/.pyenv/bin:$PATH"
-fi
-
-export PATH="$PATH:/home/kubo39/.foundry/bin"
-export PATH="$PATH:/home/kubo39/.nimble/bin"
-
-# Lean (elan)
-if [ -d "$HOME/.elan/bin" ]; then
-    export PATH="$HOME/.elan/bin:$PATH"
-fi
-
-## Isabelle
-if [ -d "$HOME/Isabelle2026/bin" ]; then
-    export PATH="$HOME/Isabelle2026/bin:$PATH"
 fi
 
 # mise
@@ -193,4 +155,3 @@ if [ -d "$FNM_PATH" ]; then
   export PATH="$FNM_PATH:$PATH"
   eval "`fnm env`"
 fi
-export PATH="$HOME/.local/bin:$PATH"
