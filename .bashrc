@@ -149,3 +149,7 @@ fi
 if [[ -x `command -v mise` ]]; then
     eval "$(mise activate bash)"
 fi
+
+if command -v fzf > /dev/null; then
+    eval "$(fzf --bash)"
+fi
