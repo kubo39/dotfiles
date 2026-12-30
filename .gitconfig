@@ -17,8 +17,6 @@
     ff = "only"
 [rerere]
 	enabled = true
-[hub]
-	protocol = https
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential
