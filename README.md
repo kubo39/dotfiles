@@ -30,6 +30,7 @@ Optional:
 sudo sed -i 's#http://archive.ubuntu.com/ubuntu/#https://ftp.jaist.ac.jp/pub/Linux/ubuntu/#' /etc/apt/sources.list.d/ubuntu.sources
 
 # Remove Landscape
+sudo apt-mark manual bc
 sudo apt purge landscape-client
 sudo apt autoremove --purge
 
