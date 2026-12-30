@@ -44,6 +44,12 @@ set number
 set wildmenu
 set wildmode=list:longest
 
+set incsearch
+set hlsearch
+set ignorecase
+set smartcase
+nnoremap <silent> <C-l> :<C-u>nohlsearch<CR><C-l>
+
 " <LEADER> 　を指定
 let g:mapleader = ","
 
