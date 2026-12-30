@@ -23,3 +23,5 @@
 	helper = !/usr/bin/gh auth git-credential
 [init]
 	defaultBranch = main
+[rebase]
+	autoSquash = true
