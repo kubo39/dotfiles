@@ -159,7 +159,6 @@ export PATH="$WASMTIME_HOME/bin:$PATH"
 
 export PATH="/home/kubo39/.pyenv/bin:$PATH"
 
-export PATH="/home/kubo39/.dub/packages/serve-d/0.7.5/serve-d:$PATH"
 export VOLTA_HOME="$HOME/.volta"
 export PATH="$VOLTA_HOME/bin:$PATH"
 
@@ -168,11 +167,9 @@ export PATH="$PATH:/home/kubo39/.nimble/bin"
 
 export PATH="$HOME/.elan/bin:$PATH"
 
-# fnm
-FNM_PATH="/home/kubo39/.local/share/fnm"
-if [ -d "$FNM_PATH" ]; then
-  export PATH="$FNM_PATH:$PATH"
-  eval "`fnm env`"
+## Isabelle
+if [ -d "$HOME/Isabelle2026/bin" ]; then
+    export PATH="$HOME/Isabelle2026/bin:$PATH"
 fi
 
 # geth abigen
@@ -183,3 +180,12 @@ export PATH="$GETH_BIN_PATH:$PATH"
 if [[ -x `command -v mise` ]]; then
     eval "$(mise activate bash)"
 fi
+. "$HOME/.cargo/env"
+
+# fnm
+FNM_PATH="/home/kubo39/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "`fnm env`"
+fi
+export PATH="$HOME/.local/bin:$PATH"
