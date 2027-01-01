@@ -16,8 +16,8 @@ hexyl = "latest"
 "cargo:cargo-show-asm" = "latest"
 "pipx:lit" = "latest"
 
-[settings]
-go.set_gobin = false
+[settings.go]
+set_gobin = false
 
 [settings.self_update]
 auto = true
