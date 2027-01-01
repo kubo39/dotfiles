@@ -1,5 +1,6 @@
 [tools]
 node = "26"
+go = "1.27"
 fzf = "latest"
 delta = "latest"
 ripgrep = "latest"
@@ -12,3 +13,6 @@ shellcheck = "latest"
 hexyl = "latest"
 "cargo:cargo-show-asm" = "latest"
 "pipx:lit" = "latest"
+
+[settings]
+go.set_gobin = false
