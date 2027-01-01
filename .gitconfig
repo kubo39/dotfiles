@@ -24,6 +24,8 @@
 	helper = !gh auth git-credential
 [init]
 	defaultBranch = main
+[fetch]
+	prune = true
 [rebase]
 	autoSquash = true
 [push]
