@@ -64,24 +64,8 @@ sudo cp ~/dotfiles/wsl/wsl.conf /etc/wsl.conf
 
 Then run `wsl --shutdown` on Windows.
 
-Optional:
-
-```console
-# Use a mirror in Japan
-sudo sed -i 's#http://archive.ubuntu.com/ubuntu/#https://ftp.jaist.ac.jp/pub/Linux/ubuntu/#' /etc/apt/sources.list.d/ubuntu.sources
-
-# Remove Landscape
-sudo apt-mark manual bc
-sudo apt purge landscape-client
-sudo apt autoremove --purge
-
-# Start Docker on demand
-sudo systemctl disable --now docker.service containerd.service
-
-# Allow perf record -g
-sudo apt install --no-install-recommends linux-tools-generic
-echo 'kernel.perf_event_paranoid = 1' | sudo tee /etc/sysctl.d/99-perf.conf
-```
+For optional Ubuntu settings (APT mirror, Landscape, Docker and perf),
+run `cheat ubuntu` or see [Ubuntu on WSL](cheat/ubuntu.md).
 
 ## gdb-dashboard
 
