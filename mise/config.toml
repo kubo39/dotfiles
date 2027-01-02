@@ -15,6 +15,7 @@ shellcheck = "latest"
 hexyl = "latest"
 "cargo:cargo-show-asm" = "latest"
 "pipx:lit" = "latest"
+actionlint = "latest"
 
 [settings.go]
 set_gobin = false
