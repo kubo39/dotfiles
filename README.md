@@ -4,6 +4,9 @@ my set of configuration files.
 
 ## Use
 
+Install Git and [mise](https://mise.jdx.dev/) with
+`mise dotfiles` support (tested with 2026.12.23). Put them on your PATH.
+
 ```console
 curl -SsL https://raw.githubusercontent.com/kubo39/dotfiles/master/setup.sh | sh
 ```
@@ -14,6 +17,21 @@ or
 git clone https://github.com/kubo39/dotfiles ~/dotfiles
 sh ~/dotfiles/setup.sh
 ```
+
+Setup trusts the checkout, applies symlinks from `mise.toml` and selects
+`mise.wsl.toml` on WSL. If a regular file or directory conflicts, mise stops
+without overwriting it. Compare it with the checkout, back it up and move
+it aside before rerunning setup. Symlinks pointing elsewhere may be redirected.
+
+```console
+cd ~/dotfiles
+mise install
+mise dotfiles status
+mise dotfiles apply --dry-run
+```
+
+On WSL, use `mise -E wsl dotfiles status` and
+`mise -E wsl dotfiles apply --dry-run` to include `~/.local/bin/perf`.
 
 ## WSL
 

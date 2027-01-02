@@ -1,0 +1,2 @@
+# setup.sh selects the WSL configuration explicitly.
+auto_env = false

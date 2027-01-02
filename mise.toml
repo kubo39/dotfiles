@@ -11,3 +11,12 @@ done
 shellcheck -s bash -S warning -e SC1090 .bashrc
 shellcheck -s sh -S warning .profile setup.sh bin/perf
 """
+
+[dotfiles]
+"~/.bashrc" = { source = ".bashrc" }
+"~/.profile" = { source = ".profile" }
+"~/.gitconfig" = { source = ".gitconfig" }
+"~/.tmux.conf" = { source = ".tmux.conf" }
+"~/.vimrc" = { source = ".vimrc" }
+"~/.gdbinit" = { source = ".gdbinit" }
+"~/.config/mise/config.toml" = { source = "mise/config.toml" }
