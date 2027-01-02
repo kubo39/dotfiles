@@ -99,3 +99,13 @@ fi
 if command -v zoxide >/dev/null; then
     eval "$(zoxide init bash)"
 fi
+
+# Cheat sheet topics
+_cheat_topics() {
+    local topic
+    COMPREPLY=()
+    while IFS= read -r topic; do
+        [[ $topic == "${COMP_WORDS[COMP_CWORD]}"* ]] && COMPREPLY+=("$topic")
+    done < <(cheat -l)
+}
+complete -F _cheat_topics cheat

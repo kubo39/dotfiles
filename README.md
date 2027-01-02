@@ -33,6 +33,29 @@ mise dotfiles apply --dry-run
 On WSL, use `mise -E wsl dotfiles status` and
 `mise -E wsl dotfiles apply --dry-run` to include `~/.local/bin/perf`.
 
+## Cheat sheets
+
+When `~/dlang` is absent, setup uses curl and Bash to install LDC with
+the official D installer. Existing D installations are left alone.
+
+Build separately from the repository root. Put `ldc2` on PATH (for
+example, source the installed LDC version's `activate` script) or set
+`DC` to an LDC executable. Each build recompiles the program.
+
+```sh
+mise run build
+# Or use a local development build
+DC="$HOME/dev/build-ldc/bin/ldc2" mise run build
+
+mise -E cheat dotfiles apply "$HOME/.local/bin/cheat"
+```
+
+Run `cheat` for an fzf picker with bat previews, or `cheat -l` to list
+topics. Use `cheat git` to read a sheet and `cheat -e git` to create or
+edit `cheat/git.md`. Bash completes topic names. Set `CHEAT_PAGER`
+(default `bat`) or `CHEAT_EDITOR` (default `$EDITOR`, then `vim`) to
+an executable name or path without arguments.
+
 ## WSL
 
 ```console

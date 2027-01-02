@@ -1,3 +1,6 @@
 *~
 .byobu/.ssh-agent
 .gdb_history
+
+/bin/cheat
+/bin/cheat.o

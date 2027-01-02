@@ -26,6 +26,13 @@ for f in "$HOME/.bash_profile" "$HOME/.bash_login"; do
 	fi
 done
 
+if [ ! -d "$HOME/dlang" ]; then
+	installer=$(mktemp)
+	trap 'rm -f "$installer"' EXIT
+	curl -fsSL https://dlang.org/install.sh -o "$installer"
+	bash "$installer" install ldc
+fi
+
 mise trust
 mise dotfiles apply --yes
 

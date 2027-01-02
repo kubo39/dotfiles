@@ -20,3 +20,7 @@ shellcheck -s sh -S warning .profile setup.sh bin/perf
 "~/.vimrc" = { source = ".vimrc" }
 "~/.gdbinit" = { source = ".gdbinit" }
 "~/.config/mise/config.toml" = { source = "mise/config.toml" }
+
+[tasks.build]
+description = "Build cheat"
+run = '"${DC:-ldc2}" -O -release -of=bin/cheat src/cheat.d'
