@@ -1,0 +1,13 @@
+[tasks.lint]
+description = "Check shell syntax and run ShellCheck"
+run = """
+set -e
+bash -n .bashrc
+for file in .profile setup.sh bin/perf; do
+    sh -n "$file"
+done
+
+# External startup files vary by machine.
+shellcheck -s bash -S warning -e SC1090 .bashrc
+shellcheck -s sh -S warning .profile setup.sh bin/perf
+"""
